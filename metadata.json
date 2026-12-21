@@ -1,0 +1,6 @@
+{
+  "name": "RemotAC",
+  "description": "Program remot AC universal interaktif untuk berbagai jenis dan merek AC (Split Inverter, Cassette, Portable, Window) lengkap dengan simulator unit AC dan kode IR.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

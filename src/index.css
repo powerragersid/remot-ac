@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f2f4f7;
+    color: #111827;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    font-family: inherit;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 2px;
+  }
+}
+
+/* Smooth airflow lines for the live virtual AC unit */
+@keyframes airflowDrift {
+  0% {
+    transform: translateY(-6px) scaleY(0.92);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.72;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(28px) scaleY(1.08);
+    opacity: 0;
+  }
+}
+
+@keyframes airflowHorizontal {
+  0% {
+    transform: translateX(-10px) translateY(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(26px) translateY(-8px);
+    opacity: 0;
+  }
+}
+
+@keyframes mistPulse {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes irBlink {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.95);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+
+.ac-airflow {
+  animation: airflowDrift var(--flow-duration, 2.2s) ease-out infinite;
+}
+
+.ac-airflow-portable {
+  animation: airflowHorizontal var(--flow-duration, 2s) ease-out infinite;
+}
+
+.ac-mist {
+  animation: mistPulse 3.6s ease-in-out infinite;
+}
+
+.ir-led-flash {
+  animation: irBlink 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-airflow,
+  .ac-airflow-portable,
+  .ac-mist,
+  .ir-led-flash {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Tactile remote scrollbar */
+.remote-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.remote-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.remote-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.remote-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

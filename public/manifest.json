@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "RemotAC — Remot AC Universal",
+  "short_name": "RemotAC",
+  "description": "Program remot AC multi-merek lengkap dengan simulator unit AC dan jembatan pemancar inframerah Android.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2F4F7",
+  "theme_color": "#1D4ED8",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
