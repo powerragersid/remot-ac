@@ -1,0 +1,5 @@
+<!-- Tambahkan kedua baris ini tepat di dalam tag <manifest ...> pada file app/src/main/AndroidManifest.xml -->
+<uses-permission android:name="android.permission.TRANSMIT_IR" />
+<uses-feature
+    android:name="android.hardware.consumerir"
+    android:required="false" />
